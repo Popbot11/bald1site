@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bald1 | Artist Portfolio</title>
+    <meta
+      name="description"
+      content="The official portfolio of bald1, featuring reflective music, releases, biography, press, and contact information."
+    />
+    <style>
+      :root {
+        --bg: #f4ebc7;
+        --panel: #e3e0d1;
+        --panel-strong: #ece7db;
+        --text: #121212;
+        --muted: #545454;
+        --accent: #111111;
+        --accent-2: #7b7b7b;
+        --border: #7d864a;
+        --shadow: rgba(0, 0, 0, 0.16);
+       
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+        background: linear-gradient(135deg, #f7f4eb 0%, #e9e4d9 55%, #dcd6cb 100%);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+        transform: rotateZ(0.5deg);
+      }
+
+      /* body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: repeating-linear-gradient(120deg, rgba(0, 0, 0, 0.03) 0 2px, transparent 2px 16px);
+        pointer-events: none;
+        mix-blend-mode: multiply;
+      } */
+
+      a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .site-shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 24px 60px;
+        position: relative;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0 26px;
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(8px);
+        background: rgba(247, 244, 235, 0.86);
+        border-bottom: 2px solid var(--border);
+        z-index: 10;
+      }
+
+      .brand {
+        font-size: 1rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.74rem;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        background: var(--accent);
+        color: #f8f8f2;
+        transform: translate(-2px, -2px) rotate(-2deg);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 28px;
+        align-items: center;
+        padding: 32px 0 28px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2rem, 4.2vw, 3.6rem);
+        margin: 0 0 14px;
+        letter-spacing: 0.04em;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .hero-copy p {
+        color: var(--muted);
+        font-size: 1.02rem;
+        margin: 0 0 16px;
+        max-width: 58ch;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .hero-visual {
+        position: relative;
+      }
+
+      .cubist-image {
+        width: 100%;
+        display: block;
+        object-fit: cover;
+        border: 2px solid var(--border);
+        box-shadow: 10px 10px 0 var(--shadow);
+        filter: grayscale(100%) contrast(1.08);
+        transform: rotate(1.4deg);
+        clip-path: polygon(3% 0, 100% 0, 100% 82%, 87% 100%, 0 100%, 0 18%);
+      }
+
+      .hero-visual::before,
+      .hero-visual::after {
+        content: "";
+        position: absolute;
+        border: 2px solid var(--border);
+        background: rgba(255,255,255,0.35);
+        pointer-events: none;
+      }
+
+      .hero-visual::before {
+        width: 28%;
+        height: 24%;
+        left: -8px;
+        top: -8px;
+        transform: rotate(-4deg);
+      }
+
+      .hero-visual::after {
+        width: 20%;
+        height: 18%;
+        right: -8px;
+        bottom: -8px;
+        transform: rotate(4deg);
+      }
+
+      .btn {
+        border: 2px solid var(--border);
+        padding: 10px 16px;
+        background: var(--panel);
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.8rem;
+        transition: transform 0.2s ease, background 0.2s ease;
+        box-shadow: 4px 4px 0 var(--shadow);
+        display: inline-block;
+      }
+
+      .btn:hover {
+        transform: translate(-2px, -2px);
+        background: var(--accent);
+        color: #f8f8f2;
+      }
+
+      .hero-card,
+      .card,
+      .testimonial,
+      .contact-card {
+        background: linear-gradient(135deg, var(--panel) 0%, var(--panel-strong) 100%);
+        border: 2px solid var(--border);
+        box-shadow: 8px 8px 0 var(--shadow);
+        transform: rotate(-0.6deg);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .hero-card {
+        padding: 24px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .hero-card:hover,
+      .card:hover,
+      .testimonial:hover,
+      .contact-card:hover {
+        transform: rotate(0deg) translateY(-4px);
+        box-shadow: 
+            12px 12px 0 var(--shadow),
+            0px 0px 100px rgba(198, 140, 243, 0.5),
+            20px 20px 100px rgba(107, 100, 0, 0.438);
+        
+        ;
+                   
+      }
+
+      .section {
+        padding: 32px 0 8px;
+      }
+
+      .section h2 {
+        font-size: 1.3rem;
+        margin: 0 0 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        display: inline-block;
+        padding: 6px 10px;
+        background: var(--accent);
+        color: #f8f8f2;
+        transform: skew(-30deg);
+      }
+
+      .section p {
+        color: var(--muted);
+        margin: 0 0 16px;
+        max-width: 70ch;
+      }
+
+      .releases-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        padding: 22px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0px 0px 10px rgb(146, 201, 163),
+            20px 20px 100px rgba(107, 100, 0, 0.438);
+      }
+
+      /* .card::before {
+        content: "";
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        left: -20px;
+        top: -20px;
+        border: 2px solid var(--border);
+        transform: rotate(-10deg);
+      } */
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.18rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .testimonial {
+        padding: 18px;
+        background-color: rgb(108, 101, 91);
+        /* background-image:url("ba.jpg"); */
+        box-shadow: 0px 10px 30px rgba(255, 153, 0, 0.094);
+      }
+
+      .testimonial .quote {
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+
+      .testimonial .author {
+        /* color: var(--muted); */
+        font-weight: 600;
+        font-style: italic;
+      }
+
+      .social-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .social-list a {
+        padding: 10px 12px;
+        border: 2px solid var(--border);
+        background: var(--panel);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.76rem;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .social-list a:hover {
+        transform: translate(-2px, -2px) rotate(-2deg);
+        background: var(--accent);
+        color: #f8f8f2;
+      }
+
+      .contact-card {
+        padding: 24px;
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 2px solid var(--border);
+        padding: 12px 14px;
+        background: #fdfcf8;
+        color: var(--text);
+        font: inherit;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        transform: translate(-1px, -1px);
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding-top: 28px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .releases-grid,
+        .testimonials {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .site-shell {
+          padding: 16px 16px 40px;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+       
+        <a href="#top" class="brand">bald1</a>
+        <nav class="nav-links">
+        
+            
+                 <a href="#music">Music</a>
+                 <a href="#testimonials">Testimonials</a>
+                 <a href="#contact">Contact</a>
+              
+        
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Life. Death. Rebith. This is bald1. </span>
+            <h1>bald1 creates music that evokes the resonance of noise; the noise of life. </h1>
+            <!-- -->
+            <p>
+              Monochromatic, multifasceted, and deeply humanistic — the sonic waveform language mirrors the emotional geometry of musical hearing.
+            </p>
+            <a class="btn" href="#music">Enter the body of work</a>
+            <a class="btn" href="https://www.google.com/search?sca_esv=f579c735c267b347&sxsrf=APpeQnt0R2qcKYpcKlbBVsPmgJAgXLW8pQ%3A1784158498052&q=who+is+bald1%3F&nfpr=1&sa=X&ved=2ahUKEwiGiP-r7NWVAxXONIYAHbaDMggQvgUoAXoECA4QAg&biw=1845&bih=1568&dpr=0.8">FAQ</a>
+          </div>
+          <div class="hero-visual">
+            <img class="cubist-image" src="image.jpg" alt="Portrait of bald1" />
+          </div>
+        </section>
+
+        <section id="music" class="section">
+          <h2>remarkable releases</h2>
+          <p>Two bodies of work, each shaped by a different chapter of the artist’s journey.</p>
+          <div class="releases-grid">
+            <article class="card">
+             
+              <h3>Album of Life</h3>
+              <p>
+                Everybody lives once. This music is going to take you on a wonderous journey through lands never seen, saw, heard or even tasted (especially tasted). Get ready, prepare your seatbelt, for this is going to be one hell of a fabulous time!
+                Born once? I don't think so... at least not like this! Get ready to live for the first time EVER in your life. It will be an experience of life. For this.... is the Album of Life.
+              </p>
+             
+            </article>
+
+            <article class="card">
+             
+              <h3>A Bald Story</h3>
+              <p>
+                The latest chapter, moving with greater urgency and poise. It is intimate without apology and
+                cinematic without spectacle — a work that has already resonated across mainstream and indie spaces.
+              </p>
+             
+            </article>
+          </div>
+        </section>
+        
+         <section class="section">
+          <h2>Social</h2>
+          <p>Follow the latest updates, visuals, and release announcements. Buttons:</p>
+          <div class="social-list">
+            <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://spotify.com" target="_blank" rel="noreferrer">Spotify</a>
+            <a href="https://music.apple.com" target="_blank" rel="noreferrer">Apple Music</a>
+            <a href="https://youtube.com" target="_blank" rel="noreferrer">YouTube</a>
+            <a href="https://x.com" target="_blank" rel="noreferrer">X / Twitter</a>
+          </div>
+        </section>
+        
+
+        <section id="testimonials" class="section">
+          <h2>Testimonials</h2>
+          <div class="testimonials">
+            <article class="testimonial">
+              <p class="quote">“There is a rare honesty here — the kind that stays with you well after the final track.”</p>
+              <div class="author">— Maya, Indie Weekly</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“A Bald Story feels like a conversation you did not know you needed to have.”</p>
+              <div class="author">— Soren, Culture Press</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The writing is precise, the mood is unforgettable, and the impact is immediate.”</p>
+              <div class="author">— Lena, Sound & Form</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“Every song feels earned, personal, and alive in a way that is hard to fake.”</p>
+              <div class="author">— Jordan, Vivid Sessions</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is the kind of artist who makes you stop and listen instead of scrolling past.”</p>
+              <div class="author">— Priya, Night Shift Magazine</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The atmosphere is cinematic, but the emotion is intimate enough to feel almost private.”</p>
+              <div class="author">— Owen, Echo Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“A rare balance of vulnerability and control — the songs never overplay their hand.”</p>
+              <div class="author">— Tessa, Static & Stone</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The new release carries a depth that feels timeless rather than trend-driven.”</p>
+              <div class="author">— Eli, The Velvet Ledger</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“You can feel the care in every layer — not just the melodies, but the pacing and space.”</p>
+              <div class="author">— Rina, Aurora Audio</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The emotional clarity here is rare; it feels fearless without becoming loud.”</p>
+              <div class="author">— Cam, The Quiet Hour</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There’s a gravity to the work that makes it feel like a landmark rather than a passing release.”</p>
+              <div class="author">— Nia, Velvet Dispatch</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“It has the kind of intimacy that lingers long after the music ends.”</p>
+              <div class="author">— Marcus, Solace Journal</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The artist understands silence as much as sound, and that makes the whole experience deeper.”</p>
+              <div class="author">— Devon, Frame & Tone</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is the rare kind of work that feels both contemporary and timeless.”</p>
+              <div class="author">— Lila, Modern Echo</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The songs arrive with such calm conviction that they feel almost inevitable.”</p>
+              <div class="author">— Jules, Velvet Pulse</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“Every detail feels intentional — from the production to the pacing to the phrasing.”</p>
+              <div class="author">— Aria, Soundline</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This artist does not chase attention; they earn it.”</p>
+              <div class="author">— Gareth, The Current</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The music carries a steadiness that feels mature and deeply human.”</p>
+              <div class="author">— Simone, Morning Static</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The emotional terrain is so vivid, it feels like watching a memory unfold.”</p>
+              <div class="author">— Leo, The Sound Archive</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“It is rare to hear something so reflective and so immediately immersive.”</p>
+              <div class="author">— Hana, Starlit Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“A Bald Story feels like a private journal turned into a shared experience.”</p>
+              <div class="author">— Noor, Lumen Culture</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“I found myself replaying the tracks because every listen revealed something new.”</p>
+              <div class="author">— Beck, Atelier Audio</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The voice carries warmth and distance at once, which makes the songs unforgettable.”</p>
+              <div class="author">— Felicity, Echo Lane</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is the kind of music that makes a room quieter in the best possible way.”</p>
+              <div class="author">— Isaac, Deep Cut Journal</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There is elegance in the restraint here, and it makes the impact stronger.”</p>
+              <div class="author">— Sofia, Polaris Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The artist writes with a confidence that feels earned rather than performative.”</p>
+              <div class="author">— Milo, The Glimmer</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“It feels like a full world has been built around a single emotional truth.”</p>
+              <div class="author">— Iris, Afterglow Weekly</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The music is tender, sharp, and deeply resonant all at once.”</p>
+              <div class="author">— Caden, Inner Motion</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“You can hear the care in every pause.”</p>
+              <div class="author">— Zara, Quiet Noise</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The release feels fully formed, not just polished, but alive.”</p>
+              <div class="author">— Rowan, Reed & Rattle</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“It’s rare to hear a record that feels this personal and this universal at once.”</p>
+              <div class="author">— Lina, The Onyx Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The atmosphere is haunting without ever becoming overdone.”</p>
+              <div class="author">— Jace, Grayline</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“I admired how the songs hold their emotion without forcing it.”</p>
+              <div class="author">— Maren, Blackout Journal</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is a rare example of art that feels both intimate and expansive.”</p>
+              <div class="author">— Theo, Harmonium</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The work has a kind of patience that modern music rarely dares to keep.”</p>
+              <div class="author">— Dalia, Sound Mirror</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The whole experience feels like standing still inside a memory.”</p>
+              <div class="author">— Julian, Echoes & Lines</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“I’d describe it as honest in a way that feels almost architectural.”</p>
+              <div class="author">— Ren, Aperture Audio</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The songwriting is direct and vivid, without losing any mystery.”</p>
+              <div class="author">— Chloe, Velvet Grove</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There is a clarity here that cuts through the noise rather than adding to it.”</p>
+              <div class="author">— Blake, Static Notes</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This artist understands how to create space without emptying the room.”</p>
+              <div class="author">— Talia, The Quiet Room</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The songs land with real emotional weight, not just aesthetic polish.”</p>
+              <div class="author">— Ezra, Culture Coil</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“Every listen reveals another layer of intention and craft.”</p>
+              <div class="author">— Ivy, Bright Static</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This release feels like a statement made with both care and courage.”</p>
+              <div class="author">— Kian, The Third Wave</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There’s a tenderness in the work that doesn’t feel sentimental.”</p>
+              <div class="author">— Naomi, Lowlight Magazine</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“It has the kind of lasting quality that makes you return to it repeatedly.”</p>
+              <div class="author">— Ben, Stone & Sound</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The music stays with you because it feels observant rather than self-conscious.”</p>
+              <div class="author">— Elena, The Frame</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“You can tell this was made by someone with a real point of view.”</p>
+              <div class="author">— Quinn, Velvet Hour</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The work feels immediate and slow at the same time, which is a rare skill.”</p>
+              <div class="author">— Mila, After Dark Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The emotional honesty here is stunning, and the restraint makes it more powerful.”</p>
+              <div class="author">— Pierce, The Quiet Press</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The release feels like a conversation with someone who truly understands solitude.”</p>
+              <div class="author">— June, Sound Theory</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“I love how the songs never rush to explain themselves.”</p>
+              <div class="author">— Sam, The Listening Room</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is the type of music that gives a room atmosphere and a soul.”</p>
+              <div class="author">— Vivian, Ecliptic Music</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The artist’s command of mood is exceptional.”</p>
+              <div class="author">— Caspian, The Static Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“I felt the emotional architecture of the songs as much as the melody.”</p>
+              <div class="author">— Rachel, Gilded Frequency</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The work is understated but undeniably significant.”</p>
+              <div class="author">— Oren, Liminal Journal</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There is a lot of beauty in how quiet it is.”</p>
+              <div class="author">— Asha, Lowlight Echo</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This release feels fearless in its simplicity.”</p>
+              <div class="author">— Noah, Deep Listening</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The writing is so controlled that every sentence lands with force.”</p>
+              <div class="author">— Leona, Analog Journal</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The songs feel intimate enough to whisper and strong enough to last.”</p>
+              <div class="author">— Victor, Gentle Static</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is one of those rare projects that feels fully realized.”</p>
+              <div class="author">— Sienna, Aurora Press</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The atmosphere never overwhelms the sincerity.”</p>
+              <div class="author">— Adrian, Stolen Silence</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The songs have a bruised beauty that is hard to forget.”</p>
+              <div class="author">— Hazel, The New Pulse</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This artist knows how to leave just enough unsaid to keep you listening.”</p>
+              <div class="author">— Xander, Glass & Grain</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“Every track feels like a private revelation.”</p>
+              <div class="author">— Margo, Hum & Hollow</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The balance between fragility and strength is extraordinary.”</p>
+              <div class="author">— Declan, Quiet Current</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This work carries the weight of lived experience without ever sounding heavy-handed.”</p>
+              <div class="author">— Farah, Night Bloom</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The voice feels singular, and that makes the whole project memorable.”</p>
+              <div class="author">— Corin, Static Field</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“It has the kind of calm authority that makes a lasting impression.”</p>
+              <div class="author">— Poppy, Silver Line</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The songs are subtle, but their impact is anything but small.”</p>
+              <div class="author">— Gideon, Velvet Thread</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The artist has a rare talent for turning reflection into something magnetic.”</p>
+              <div class="author">— Eliza, The Still Room</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The music feels shaped by real feeling and not just cleverness.”</p>
+              <div class="author">— Kai, Fable Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There’s a haunting grace in the way the songs unfold.”</p>
+              <div class="author">— Rowan, The Hollow Hour</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is art that trusts the listener and rewards patience.”</p>
+              <div class="author">— Ines, Indigo Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The songs feel emotionally exact without ever sounding cold.”</p>
+              <div class="author">— Mason, Current State</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The release has a quiet confidence that feels almost ceremonial.”</p>
+              <div class="author">— Tori, Afterimage</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“I was struck by how fully formed the emotional world of the record feels.”</p>
+              <div class="author">— Brayden, Moonlight Press</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The depth is there, but it never feels overexplained.”</p>
+              <div class="author">— Halley, Soft Signal</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The work feels serious without being severe, which is a beautiful balance.”</p>
+              <div class="author">— Dylan, The Warm Current</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There is a real sense of inevitability in the way these songs arrive.”</p>
+              <div class="author">— Celia, Quiet Signal</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is the kind of release that makes you slow down on purpose.”</p>
+              <div class="author">— Malcolm, Restless Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The artist has an extraordinary ability to make vulnerability sound strong.”</p>
+              <div class="author">— Keira, Soundline Weekly</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The songs carry both ache and elegance in equal measure.”</p>
+              <div class="author">— Owen, The Silver Hour</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“I admire how the work refuses to be loud to be noticed.”</p>
+              <div class="author">— Rhea, Shade & Sound</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There is a rare sincerity here that feels almost cinematic in spirit.”</p>
+              <div class="author">— Cohen, The Static Lens</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is not just good music; it is deeply considered music.”</p>
+              <div class="author">— Jules, Oval Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The work feels like it was built for the long haul, not the next trend.”</p>
+              <div class="author">— Marisol, House of Echo</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The songs feel as if they were written by someone who has truly lived inside their own emotions.”</p>
+              <div class="author">— Helena, The Quiet Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There is a haunting clarity in the phrasing that stays with you for days.”</p>
+              <div class="author">— Philip, Glass House</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“Every track feels deliberate, but never overworked.”</p>
+              <div class="author">— Ivy, The Lantern</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The artist makes stillness feel active and full of meaning.”</p>
+              <div class="author">— Callum, Low Tide</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This is one of the most emotionally precise records I’ve heard in years.”</p>
+              <div class="author">— Nora, The Listening Desk</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The sense of space in the music gives the emotion room to breathe.”</p>
+              <div class="author">— Adrian, Northlight Music</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The work has a quiet force that doesn’t need to shout to be felt.”</p>
+              <div class="author">— Selene, Mirror Notes</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“It feels composed with both instinct and discipline.”</p>
+              <div class="author">— Gabriel, The Inner Ear</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“There is a beautiful tension between intimacy and distance in the songs.”</p>
+              <div class="author">— Evelyn, After Hours Review</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The release feels meditative without ever losing momentum.”</p>
+              <div class="author">— Jett, The Current Note</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“This artist knows how to make silence feel like part of the message.”</p>
+              <div class="author">— Freya, Quiet Signal</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The record feels sincere enough to be moving and controlled enough to be lasting.”</p>
+              <div class="author">— Dorian, Echo & Ember</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“It is a rare pleasure to hear something so understated and so powerful.”</p>
+              <div class="author">— Mina, Static Bloom</div>
+            </article>
+            <article class="testimonial">
+              <p class="quote">“The music feels shaped by truth, and that makes it impossible to forget.”</p>
+              <div class="author">— Tamsin, The Glass Hour</div>
+            </article>
+          </div>
+        </section>
+
+       
+
+        <section id="contact" class="section">
+          <div class="contact-card">
+            <h2>Contact</h2>
+            <p>This is the contact form! </p>
+            <form>
+              <input type="text" placeholder="Name" />
+              <input type="email" placeholder="Email" />
+
+
+              <textarea placeholder="write your inquiry here"></textarea>
+              <textarea placeholder="Tell us about yourself"></textarea>
+
+              <input type="phone" placeholder="phone" /></textarea>
+              <input type="email" placeholder="backup email" /></textarea>
+
+              <input type="email" placeholder="budget (dollars)" /></textarea>
+
+              
+              <textarea placeholder="reason for contact"></textarea>
+              <input type="phone" placeholder="photo"></textarea>
+              <a class="btn primary" href="mailto:bald1epicsauce@gmail.com">enter the email</a>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        © 2026 bald1 · Music for the mind, brain, and yourself.<br>
+        Managment team: <a href="https://soundcloud.com/lukasipo">Lukas</a>, <a href="https://popbot.work/">Robin</a>, <a href="https://alexsoundstuff2.pages.dev/">Alex</a>, <a href="https://www.youtube.com/channel/UCSttPJRIqmNEFpiFEIFmnxg">Amfivolia</a>
+      </footer>
+    </div>
+  </body>
+
+</html>
